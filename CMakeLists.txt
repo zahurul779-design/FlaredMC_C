@@ -14,7 +14,9 @@ set(MOD_MINECRAFT_VERSIONS [=[["1.21.*","1.26.*","26.*","*"]]=])
 
 include(FetchContent)
 FetchContent_Declare(preloader_android
-  GIT_REPOSITORY https://github.com GIT_TAG main
+  GIT_REPOSITORY https://github.com/LiteLDev/preloader-android.git
+  GIT_TAG main
+)
 FetchContent_MakeAvailable(preloader_android)
 
 add_library(${MOD_LIBRARY_NAME} SHARED src/MyMod.cpp)
