@@ -13,15 +13,12 @@ set(MOD_LIBRARY_NAME pojav_overlay)
 set(MOD_MINECRAFT_VERSIONS [=[["1.21.*","1.26.*","26.*","*"]]=])
 
 include(FetchContent)
-# Launcher bundles Preloader built from main. Pin a commit hash once it works.
 FetchContent_Declare(preloader_android
-  GIT_REPOSITORY https://github.com/LiteLDev/preloader-android.git GIT_TAG main)
-FetchContent_Declare(json
-  URL https://github.com/nlohmann/json/releases/download/v3.11.3/json.tar.xz)
-FetchContent_MakeAvailable(preloader_android json)
+  GIT_REPOSITORY https://github.com GIT_TAG main)
+FetchContent_MakeAvailable(preloader_android)
 
 add_library(${MOD_LIBRARY_NAME} SHARED src/MyMod.cpp)
-target_link_libraries(${MOD_LIBRARY_NAME} PRIVATE preloader nlohmann_json::nlohmann_json android log dl)
+target_link_libraries(${MOD_LIBRARY_NAME} PRIVATE preloader android log dl)
 
 set(PKG ${CMAKE_BINARY_DIR}/package)
 configure_file(manifest.json.in ${PKG}/${MOD_LIBRARY_NAME}/manifest.json @ONLY)
