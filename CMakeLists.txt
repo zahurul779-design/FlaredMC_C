@@ -20,7 +20,7 @@ FetchContent_Declare(preloader_android
 FetchContent_MakeAvailable(preloader_android)
 
 add_library(${MOD_LIBRARY_NAME} SHARED src/MyMod.cpp)
-target_link_libraries(${MOD_LIBRARY_NAME} PRIVATE preloader android log dl)
+target_link_libraries(${MOD_LIBRARY_NAME} PRIVATE preloader nlohmann_json::nlohmann_json android log dl)
 
 set(PKG ${CMAKE_BINARY_DIR}/package)
 configure_file(manifest.json.in ${PKG}/${MOD_LIBRARY_NAME}/manifest.json @ONLY)
