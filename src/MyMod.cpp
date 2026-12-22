@@ -511,4 +511,4 @@ extern "C" JNIEXPORT jint JNI_OnLoad(JavaVM *javaVm, void *) {
     return JNI_VERSION_1_6;
 }
 
-PL_REGISTER_MOD(PojavMod, PojavMod::instanc
+PL_REGISTER_MOD(PojavMod, PojavMod::instance());
